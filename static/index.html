@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Tasks</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark"></span>
+            <h1>Agent Tasks</h1>
+        </div>
+        <div class="health" id="health">
+            <span class="dot"></span>
+            <span id="health-text">connecting…</span>
+        </div>
+    </header>
+
+    <main class="layout">
+        <aside class="sidebar">
+            <h2>Nowy task</h2>
+            <form id="new-task-form">
+                <label>
+                    Tytuł
+                    <input type="text" name="title" maxlength="200" required placeholder="np. Hello world test">
+                </label>
+                <label>
+                    Prompt
+                    <textarea name="prompt" rows="6" required placeholder="Opisz co Claude ma zrobić…"></textarea>
+                </label>
+                <label>
+                    Working directory
+                    <input type="text" name="cwd" value="/home/beba" placeholder="/home/beba">
+                </label>
+                <button type="submit" class="btn btn-primary">Dodaj do Inbox</button>
+                <p class="hint">Worker spawnuje <code>claude -p</code> w trybie bypassPermissions.</p>
+            </form>
+        </aside>
+
+        <section class="board" id="board">
+            <!-- columns rendered by JS -->
+        </section>
+    </main>
+
+    <!-- Logs modal -->
+    <div class="modal-backdrop hidden" id="modal-backdrop">
+        <div class="modal">
+            <div class="modal-head">
+                <h3 id="modal-title">Logs</h3>
+                <button class="btn-icon" id="modal-close" title="Close">×</button>
+            </div>
+            <div class="modal-meta" id="modal-meta"></div>
+            <pre class="modal-body" id="modal-body"></pre>
+            <div class="modal-actions">
+                <button class="btn btn-danger" id="modal-kill">Kill</button>
+                <button class="btn btn-ghost" id="modal-delete">Delete</button>
+                <button class="btn" id="modal-refresh">Refresh logs</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
